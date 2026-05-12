@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>梦林树</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: linear-gradient(135deg, #e0f2e9 0%, #b8d9c8 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    }
+    .card {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 60px 80px;
+      box-shadow: 0 20px 40px rgba(0,80,40,0.15);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    .code {
+      font-size: 3rem;
+      font-weight: 300;
+      color: #2d5a3b;
+      letter-spacing: 2px;
+    }
+    .tree {
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: #3b6e4b;
+      margin-top: 12px;
+      border-top: 1px dashed #8db39a;
+      padding-top: 16px;
+    }
+    .tree span {
+      font-weight: 700;
+      background: linear-gradient(to right, #3e7d53, #1e4a2d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .sub {
+      margin-top: 24px;
+      font-size: 0.9rem;
+      color: #689f7a;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="code">hello world</div>
+    <div class="tree">——<span>梦林树</span></div>
+    <div class="sub">morningtree.cn</div>
+  </div>
+</body>
+</html>

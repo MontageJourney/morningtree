@@ -356,15 +356,34 @@
     });
 
     projectDialog.addEventListener('close', function () {
+      var trigger = activeProjectTrigger;
       var hash = location.hash;
+
       if (hash.indexOf('#project-') === 0) {
-        safeReplaceState(null, projectReturnHash || (location.pathname + location.search));
+        if (history.state && history.state.project) {
+          // The modal was opened from an in-page card: drop the pushed history
+          // entry so Back behaves like a normal "leave this view" action.
+          history.back();
+        } else {
+          // Deep link / initial load: clear the hash in place.
+          safeReplaceState(null, projectReturnHash || (location.pathname + location.search));
+        }
       }
+
       projectReturnHash = '';
       activeProjectId = null;
       syncModalState();
-      if (activeProjectTrigger && document.contains(activeProjectTrigger)) {
-        activeProjectTrigger.focus({ preventScroll: true });
+
+      if (trigger && document.contains(trigger)) {
+        var rect = trigger.getBoundingClientRect();
+        var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        var isOffscreen = rect.bottom <= 0 || rect.top >= viewportHeight;
+        if (isOffscreen) {
+          // Mostly deep-linked modals: bring the project card into view rather
+          // than moving keyboard focus to an invisible element at the page top.
+          trigger.scrollIntoView({ block: 'center', behavior: 'auto' });
+        }
+        trigger.focus({ preventScroll: true });
       }
       activeProjectTrigger = null;
     });

@@ -38,10 +38,10 @@
 
 - **项目详情：** 语义化 `<dialog>`；支持 `#project-lasa` 深链、直接打开、`←` / `→` 切换、`Esc` / 点遮罩关闭；浏览器前进/后退可正常开合；关闭后焦点回到触发的项目卡。
 - **荣誉档案：** 类别 + 级别筛选、关键词搜索、结果计数、空结果与一键重置；精选卡片会带着关键词打开档案；筛选按钮有 `aria-pressed`，计数区域 `aria-live`。
-- **完整项目清单：** 原生 `<details>`，无需脚本也能开合。
+- **完整项目清单：** 原生 `<details>`，默认收起，展开后由 `assets/data.js` 渲染 21 条（脚本未启用时，完整清单见简历 PDF 与 README）。
 - **影像灯箱：** 上一张 / 下一张 / 键盘方向键 / `Esc`，关闭后焦点回到对应图片。
 - **移动端导航：** 全屏 `<dialog>`、焦点圈定、`Esc` 关闭、`aria-expanded` 同步；点链接后收起并平滑滚动到对应章节。
-- **其他：** 跳至主内容链接、`:focus-visible`、滚动高亮（`aria-current`）、`prefers-reduced-motion` 降级、无 JS 时保留全部正文与简历下载、`noscript` 提示。
+- **其他：** 跳至主内容链接、`:focus-visible`、滚动高亮（`aria-current`）、`prefers-reduced-motion` 降级、无 JS 时保留主要正文、项目卡与简历下载，并给出 `noscript` 提示。
 - **性能：** 图片全部 `width/height` 占位并懒加载（首屏除外）；WebP + `srcset`；无第三方请求；CSS / JS 均为本地静态文件。
 
 ## 目录

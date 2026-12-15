@@ -777,7 +777,7 @@ svg {
 
 .hero__card-text span {
   font-size: 11px;
-  color: var(--muted);
+  color: #4f4f4a;
   line-height: 1.45;
   white-space: nowrap;
 }
@@ -786,9 +786,9 @@ svg {
   padding-left: 12px;
   border-left: 1px solid var(--line);
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 10px;
   letter-spacing: 0.04em;
-  color: var(--muted-2);
+  color: #454540;
   white-space: nowrap;
 }
 
@@ -1291,7 +1291,7 @@ svg {
 
 .project-index__sep {
   margin: 0 5px;
-  color: #6d736d;
+  color: #9aa09a;
 }
 
 .project-index__toggle {
@@ -1746,7 +1746,7 @@ svg {
   min-height: 306px;
   padding: 30px 32px 26px;
   border-color: transparent;
-  background: linear-gradient(135deg, #1d372f 0%, #244237 52%, #355446 100%);
+  background: linear-gradient(135deg, #10271f 0%, #173329 52%, #214134 100%);
   color: #f7f5ef;
 }
 
@@ -1756,8 +1756,8 @@ svg {
   inset: 0;
   z-index: -1;
   background: url("art/plan155-1600.webp") center / cover no-repeat;
-  opacity: 0.24;
-  mix-blend-mode: screen;
+  opacity: 0.11;
+  mix-blend-mode: soft-light;
   pointer-events: none;
 }
 
@@ -1768,7 +1768,7 @@ svg {
   height: 80%;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(224, 208, 169, 0.22), transparent);
+  background: radial-gradient(closest-side, rgba(224, 208, 169, 0.12), transparent);
   pointer-events: none;
 }
 
@@ -1815,12 +1815,12 @@ svg {
 }
 
 .honor-card--feature .honor-card__level {
-  background: rgba(255, 255, 255, 0.12);
-  color: #f0eee4;
+  background: rgba(0, 0, 0, 0.2);
+  color: #f7f5ee;
 }
 
 .honor-card--feature .honor-card__year {
-  color: #b8c4b9;
+  color: #e6eae2;
 }
 
 .honor-card--silver .honor-card__level {
@@ -1854,7 +1854,7 @@ svg {
 }
 
 .honor-card--feature .honor-card__kicker {
-  color: #b8c4b9;
+  color: #e4e8e0;
 }
 
 .honor-card--feature .honor-card__title {
@@ -1879,7 +1879,7 @@ svg {
 }
 
 .honor-card--feature .honor-card__desc {
-  color: rgba(240, 239, 230, 0.74);
+  color: #e9ece5;
 }
 
 .honor-card--silver .honor-card__desc {
@@ -1898,7 +1898,7 @@ svg {
 }
 
 .honor-card--feature .honor-card__foot {
-  color: #b8c4b9;
+  color: #e1e6dd;
 }
 
 .honor-card--silver .honor-card__foot {

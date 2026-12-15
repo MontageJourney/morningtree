@@ -1,657 +1,874 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>梦林树 · 林嘉煦｜文旅规划 · 环境工程</title>
-<meta name="description" content="林嘉煦，四川旅游规划设计研究院文旅规划。参与「十五五」文旅规划编制、景区与度假区创建、奖补申报，主持省文旅厅科研课题。">
-<meta name="theme-color" content="#000000">
-<link rel="canonical" href="https://morningtree.cn/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="梦林树 · 林嘉煦">
-<meta property="og:description" content="把地方的价值，讲成别人听得懂的话。">
-<meta property="og:url" content="https://morningtree.cn/">
-<meta property="og:image" content="https://morningtree.cn/assets/hero-1600.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M16 5l8 12h-4.5l5 8h-17l5-8H8z' fill='%23fff'/%3E%3Cpath d='M16 25v3' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
-<style>
-  :root{
-    --primary:#0066cc;
-    --primary-focus:#0071e3;
-    --primary-dark:#2997ff;
-    --ink:#1d1d1f;
-    --ink-80:#333333;
-    --ink-48:#7a7a7a;
-    --on-dark:#ffffff;
-    --on-dark-muted:#cccccc;
-    --canvas:#ffffff;
-    --parchment:#f5f5f7;
-    --tile:#272729;
-    --hairline:#e0e0e0;
-    --rule-dark:#3a3a3c;
-    --pad:48px;
-    --section-y:96px;
-    --max:1440px;
-    --font:"Inter","SF Pro Text",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
-  }
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body{
-    margin:0;background:var(--canvas);color:var(--ink);font-family:var(--font);
-    font-size:17px;line-height:1.47;letter-spacing:-.374px;
-    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  }
-  h1,h2,h3,p,ul,figure{margin:0}
-  a{color:inherit;text-decoration:none}
-  img{display:block;max-width:100%}
-  ::selection{background:rgba(0,102,204,.16)}
-  :focus-visible{outline:2px solid var(--primary-focus);outline-offset:3px;border-radius:6px}
-  .skip{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:12px 18px;z-index:200}
-  .skip:focus{left:12px;top:12px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>林嘉煦 · 梦林树｜文旅规划 / 环境工程</title>
+  <meta name="description" content="林嘉煦，环境工程本科出身，文旅规划从业者。参与 8 地「十五五」文旅规划、景区与度假区创建申报、文旅奖补与品牌申报，负责省文旅厅科研课题。">
+  <meta name="author" content="林嘉煦">
+  <meta name="theme-color" content="#fbfbf8">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://morningtree.cn/">
 
-  /* ---------- shell ---------- */
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-  .section{padding:var(--section-y) 0}
-  .label{
-    font-size:13px;line-height:1;letter-spacing:2px;color:var(--ink-48);
-    font-weight:400;
-  }
-  .dark .label{color:var(--on-dark-muted)}
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="梦林树 · morningtree.cn">
+  <meta property="og:title" content="林嘉煦 · 把地方的价值，讲成别人听得懂的话。">
+  <meta property="og:description" content="文旅规划 / 环境工程。参与 19 个文旅项目，负责省文旅厅科研课题。">
+  <meta property="og:url" content="https://morningtree.cn/">
+  <meta property="og:image" content="https://morningtree.cn/assets/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="林嘉煦 · 把地方的价值，讲成别人听得懂的话。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="林嘉煦 · 文旅规划 / 环境工程">
+  <meta name="twitter:description" content="把地方的价值，讲成别人听得懂的话。">
+  <meta name="twitter:image" content="https://morningtree.cn/assets/images/og-cover.jpg">
 
-  /* ---------- nav ---------- */
-  .nav{
-    position:fixed;inset:0 0 auto 0;height:44px;z-index:100;
-    background:#000;display:flex;align-items:center;
-    transition:background .3s ease, backdrop-filter .3s ease;
-  }
-  .nav__inner{
-    width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);
-    display:flex;align-items:center;justify-content:space-between;gap:24px;
-  }
-  .brand{display:flex;align-items:center;gap:7px;flex:none}
-  .brand svg{display:block}
-  .brand span{font-size:14px;font-weight:500;letter-spacing:1.2px;color:#fff;line-height:1}
-  .nav__links{display:flex;align-items:center;gap:30px}
-  .nav__links a{font-size:13px;color:#d2d2d7;line-height:1;transition:color .2s}
-  .nav__links a:hover{color:#fff}
-  .nav__mail{font-size:12px;color:#7a7a7a;letter-spacing:.2px;line-height:1;transition:color .2s}
-  .nav__mail:hover{color:#fff}
-  .nav__toggle{display:none;background:none;border:0;padding:8px;margin:-8px -8px -8px 0;cursor:pointer;color:#fff}
-  .nav__toggle svg{display:block}
-  .nav__panel{
-    display:none;position:fixed;top:44px;left:0;right:0;z-index:99;
-    background:rgba(0,0,0,.96);backdrop-filter:saturate(180%) blur(20px);
-    padding:8px var(--pad) 24px;
-  }
-  .nav__panel.is-open{display:block}
-  .nav__panel a{display:block;padding:14px 0;font-size:16px;color:#f5f5f7;border-bottom:1px solid rgba(255,255,255,.1)}
-  .nav__panel a:last-child{border-bottom:0}
-  .nav-spacer{height:44px}
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      window.setTimeout(function () {
+        if (!window.__mtReady) document.documentElement.classList.remove('js');
+      }, 3500);
+    })();
+  </script>
 
-  /* ---------- hero ---------- */
-  .hero__copy{
-    display:flex;flex-direction:column;align-items:center;gap:20px;
-    padding:92px 0 76px;text-align:center;
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "林嘉煦",
+    "url": "https://morningtree.cn/",
+    "image": "https://morningtree.cn/assets/images/portrait-960.jpg",
+    "email": "mailto:jiaxu.lin@hotmail.com",
+    "telephone": "+86-155-2058-1058",
+    "jobTitle": "文旅规划",
+    "description": "环境工程本科出身，文旅规划从业者。参与 8 地「十五五」文旅规划、景区与度假区创建申报、文旅奖补与品牌申报，负责省文旅厅科研课题。",
+    "hasOccupation": { "@type": "Occupation", "name": "文旅规划" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "西南科技大学" },
+    "knowsAbout": ["文旅规划", "景区与度假区创建", "文旅奖补与品牌申报", "环境工程", "课题研究"],
+    "sameAs": ["https://github.com/MontageJourney"]
   }
-  .eyebrow{font-size:13px;letter-spacing:1.6px;color:var(--ink-48);line-height:1}
-  .hero__title{
-    font-size:96px;line-height:1.16;font-weight:600;letter-spacing:3px;color:var(--ink);
-  }
-  .hero__sub{
-    font-size:26px;line-height:1.46;font-weight:300;color:var(--ink-80);letter-spacing:.6px;
-  }
-  .hero__lead{
-    font-size:18px;line-height:1.72;color:var(--ink-48);max-width:660px;
-    letter-spacing:0;text-wrap:pretty;
-  }
-  .hero__actions{display:flex;gap:12px;padding-top:12px;flex-wrap:wrap;justify-content:center}
-
-  .figure{position:relative;overflow:hidden;background:var(--parchment)}
-  .figure img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
-  .hero__figure{height:480px}
-  .figure__caption{
-    position:absolute;left:var(--pad);bottom:22px;
-    font-size:12px;letter-spacing:1.4px;color:#fff;line-height:1;
-    text-shadow:0 1px 12px rgba(0,0,0,.45);
-  }
-  .hero__figure::after{
-    content:"";position:absolute;inset:auto 0 0 0;height:38%;
-    background:linear-gradient(to top,rgba(0,0,0,.34),rgba(0,0,0,0));
-    pointer-events:none;
-  }
-  .figure__caption{z-index:1}
-
-  /* ---------- buttons ---------- */
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;
-    height:44px;padding:0 26px;border-radius:999px;border:1px solid transparent;
-    font-size:15px;font-weight:500;letter-spacing:0;line-height:1;cursor:pointer;
-    transition:transform .18s cubic-bezier(.4,0,.6,1),background-color .2s ease,color .2s ease,border-color .2s ease;
-    white-space:nowrap;
-  }
-  .btn:active{transform:scale(.97)}
-  .btn--primary{background:var(--primary);color:#fff}
-  .btn--primary:hover{background:var(--primary-focus)}
-  .btn--ghost{color:var(--primary);border-color:var(--primary);background:transparent}
-  .btn--ghost:hover{background:rgba(0,102,204,.07)}
-  .btn--ghost-dark{color:var(--primary-dark);border-color:var(--primary-dark);background:transparent}
-  .btn--ghost-dark:hover{background:rgba(41,151,255,.12)}
-
-  /* ---------- about ---------- */
-  .about{background:var(--parchment)}
-  .about__inner{display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}
-  .about__statement{font-size:40px;line-height:1.35;font-weight:600;letter-spacing:.5px;color:var(--ink)}
-  .about__body{font-size:20px;line-height:1.7;font-weight:300;color:var(--ink-80);max-width:780px;letter-spacing:0;text-wrap:pretty}
-  .stats{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:40px;
-    padding-top:64px;width:100%;max-width:1000px;
-  }
-  .stat{display:flex;flex-direction:column;align-items:center;gap:10px}
-  .stat b{font-size:44px;line-height:1;font-weight:600;letter-spacing:-1px;font-variant-numeric:tabular-nums}
-  .stat span{font-size:14px;color:var(--ink-48);letter-spacing:.4px}
-
-  /* ---------- work ---------- */
-  .dark{background:var(--tile);color:var(--on-dark)}
-  .work__head{display:flex;flex-direction:column;gap:16px}
-  .work__meta{display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .work__period{font-size:14px;letter-spacing:.8px;color:var(--on-dark-muted)}
-  .work__company{font-size:40px;line-height:1.35;font-weight:600;letter-spacing:.5px;color:#fff}
-  .work__tagline{font-size:18px;line-height:1.55;font-weight:300;color:var(--on-dark-muted);letter-spacing:.4px}
-  .work__grid{
-    display:grid;grid-template-columns:repeat(2,1fr);gap:44px 32px;padding-top:56px;
-  }
-  .work__item{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--rule-dark);padding-top:16px}
-  .work__item h3{font-size:19px;line-height:1.42;font-weight:600;letter-spacing:.4px;color:#fff}
-  .work__item p{font-size:16px;line-height:1.75;color:var(--on-dark-muted);letter-spacing:0;text-wrap:pretty}
-
-  /* ---------- research ---------- */
-  .research__head{display:flex;flex-direction:column;gap:16px}
-  .h2{font-size:40px;line-height:1.35;font-weight:600;letter-spacing:.5px;color:var(--ink)}
-  .subhead{font-size:18px;line-height:1.55;font-weight:300;color:var(--ink-48)}
-  .research__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:48px}
-  .card{
-    display:flex;flex-direction:column;gap:16px;
-    padding:28px;border:1px solid var(--hairline);border-radius:18px;background:#fff;
-    transition:border-color .25s ease, transform .25s ease;
-  }
-  .card:hover{border-color:#c9c9ce;transform:translateY(-2px)}
-  .badge{
-    align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--parchment);
-    font-size:12px;line-height:1.3;letter-spacing:.6px;color:var(--ink);
-  }
-  .card h3{font-size:24px;line-height:1.34;font-weight:600;letter-spacing:.5px;color:var(--ink)}
-  .card__sub{font-size:15px;line-height:1.6;font-weight:500;color:var(--ink-80)}
-  .card p{font-size:15px;line-height:1.73;color:var(--ink-48);letter-spacing:0}
-  .card__role{font-size:14px;letter-spacing:.4px;color:var(--primary)}
-
-  /* ---------- gallery（在地影像） ---------- */
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#fff}
-  .gallery figure{position:relative;margin:0;overflow:hidden;background:var(--parchment);aspect-ratio:478/540}
-  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
-  .gallery figure:hover img{transform:scale(1.03)}
-  .gallery figure::after{
-    content:"";position:absolute;inset:auto 0 0 0;height:38%;
-    background:linear-gradient(to top,rgba(0,0,0,.36),rgba(0,0,0,0));
-    pointer-events:none;
-  }
-  .gallery figcaption{
-    position:absolute;left:24px;bottom:20px;z-index:1;
-    font-size:12px;letter-spacing:1.4px;color:#fff;
-    text-shadow:0 1px 12px rgba(0,0,0,.45);
-  }
-
-  /* ---------- edu / campus ---------- */
-  .edu{background:var(--parchment)}
-  .edu__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:64px}
-  .col{display:flex;flex-direction:column;gap:0}
-  .entry{display:flex;flex-direction:column;gap:10px;padding-top:28px}
-  .entry + .entry{padding-top:36px}
-  .entry__row{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
-  .entry__row h3{font-size:22px;line-height:1.36;font-weight:600;letter-spacing:.4px;color:var(--ink)}
-  .entry__row time{font-size:13px;letter-spacing:.8px;color:var(--ink-48);white-space:nowrap}
-  .entry__sub{font-size:15px;line-height:1.6;font-weight:500;color:var(--ink-80)}
-  .entry p{font-size:15px;line-height:1.8;color:var(--ink-48);letter-spacing:0}
-
-  /* ---------- skills ---------- */
-  .spec{margin-top:44px;border-top:1px solid var(--hairline)}
-  .spec__row{
-    display:grid;grid-template-columns:180px 1fr;gap:40px;
-    padding:26px 0;border-bottom:1px solid var(--hairline);align-items:center;
-  }
-  .spec__key{font-size:15px;font-weight:500;color:var(--ink-48);line-height:1.6}
-  .spec__val{font-size:17px;line-height:1.65;color:var(--ink);letter-spacing:0}
-
-  /* ---------- contact ---------- */
-  .contact{text-align:center}
-  .contact__inner{display:flex;flex-direction:column;align-items:center;gap:20px}
-  .contact__title{font-size:44px;line-height:1.4;font-weight:600;letter-spacing:.5px;color:#fff;max-width:860px}
-  .contact__sub{font-size:17px;line-height:1.65;font-weight:300;color:var(--on-dark-muted);letter-spacing:.4px}
-  .contact__actions{display:flex;gap:12px;padding-top:16px;flex-wrap:wrap;justify-content:center}
-  .btn--dark-primary{height:46px;background:var(--primary);color:#fff;padding:0 28px}
-  .btn--dark-primary:hover{background:var(--primary-focus)}
-  .btn--dark-ghost{height:46px;padding:0 28px;letter-spacing:.4px}
-
-  /* ---------- footer ---------- */
-  .footer{background:var(--parchment);padding:56px 0 48px}
-  .footer__top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:40px}
-  .footer__brand{display:flex;flex-direction:column;gap:6px}
-  .footer__brand b{font-size:15px;font-weight:500;letter-spacing:1.2px}
-  .footer__brand span{font-size:12px;color:var(--ink-48);letter-spacing:.3px}
-  .footer__links{display:flex;gap:26px;flex-wrap:wrap}
-  .footer__links a{font-size:13px;color:var(--ink-80);transition:color .2s}
-  .footer__links a:hover{color:var(--primary)}
-  .footer__mail{font-size:12px;color:var(--ink-48);letter-spacing:.2px}
-  .footer__rule{height:1px;background:var(--hairline)}
-  .footer__legal{
-    display:flex;justify-content:space-between;gap:16px;padding-top:24px;
-    font-size:12px;color:var(--ink-48);letter-spacing:.3px;
-  }
-
-  /* ---------- responsive ---------- */
-  @media (max-width:1068px){
-    :root{--section-y:88px}
-    .hero__title{font-size:72px}
-    .hero__figure{height:420px}
-    .about__statement,.h2,.work__company{font-size:34px}
-    .research__grid{grid-template-columns:repeat(2,1fr)}
-    .contact__title{font-size:38px}
-  }
-  @media (max-width:833px){
-    .nav__links,.nav__mail{display:none}
-    .nav__toggle{display:block}
-  }
-  @media (max-width:834px){
-    :root{--pad:40px;--section-y:72px}
-    .hero__copy{padding:64px 0 56px;gap:18px}
-    .hero__title{font-size:64px;letter-spacing:2px}
-    .hero__sub{font-size:20px}
-    .hero__lead{font-size:17px;max-width:600px}
-    .hero__figure{height:360px}
-    .about__statement,.h2,.work__company{font-size:30px}
-    .about__body{font-size:18px;max-width:660px}
-    .stats{grid-template-columns:repeat(2,1fr);gap:32px 24px;padding-top:48px}
-    .stat b{font-size:36px}
-    .work__grid{grid-template-columns:1fr;gap:32px;padding-top:44px}
-    .work__tagline{font-size:16px}
-    .research__grid{gap:20px;padding-top:40px}
-    .card{padding:24px;gap:14px;border-radius:16px}
-    .card h3{font-size:21px}
-    .edu__grid{grid-template-columns:1fr;gap:0}
-    .col + .col{padding-top:52px}
-    .entry__row h3{font-size:19px}
-    .spec{margin-top:40px}
-    .spec__row{grid-template-columns:150px 1fr;gap:28px;padding:22px 0}
-    .spec__val{font-size:15px}
-    .contact__title{font-size:32px}
-    .footer__top{flex-wrap:wrap;gap:20px}
-  }
-  @media (max-width:600px){
-    :root{--pad:24px;--section-y:56px}
-    body{font-size:15px}
-    .hero__copy{padding:48px 0 40px;gap:16px}
-    .hero__title{font-size:48px;letter-spacing:2px}
-    .eyebrow{font-size:12px}
-    .hero__sub{font-size:16px;line-height:1.7;letter-spacing:.2px}
-    .hero__lead{font-size:14px;line-height:1.8}
-    .hero__figure{height:240px}
-    .figure__caption{left:var(--pad);bottom:16px;font-size:11px}
-    .about__statement{font-size:25px;line-height:1.44}
-    .about__body{font-size:15px;line-height:1.75}
-    .h2,.work__company{font-size:24px;line-height:1.42}
-    .subhead{font-size:14px;line-height:1.7}
-    .work__period{font-size:12px}
-    .work__item h3{font-size:16px}
-    .work__item p{font-size:14px;line-height:1.8}
-    .research__grid{grid-template-columns:1fr;gap:16px}
-    .card h3{font-size:19px}
-    .card p{font-size:13px;line-height:1.75}
-    .card__sub{font-size:13px}
-    .card__role{font-size:12px}
-    .entry__row time{font-size:11px}
-    .entry__sub{font-size:13px}
-    .entry p{font-size:13px;line-height:1.8}
-    .spec__row{grid-template-columns:1fr;gap:6px;padding:16px 0;align-items:start}
-    .spec__key{font-size:12px}
-    .spec__val{font-size:14px;line-height:1.7}
-    .contact__title{font-size:24px;line-height:1.42}
-    .contact__sub{font-size:13px}
-    .contact__actions{width:100%;flex-direction:column;gap:10px}
-    .contact__actions .btn{width:100%;height:48px}
-    .footer{padding:40px 0 32px}
-    .footer__top{flex-direction:column;align-items:flex-start;padding-bottom:24px}
-    .footer__legal{flex-direction:column;gap:5px;padding-top:18px}
-  }
-  @media (max-width:834px){
-    .gallery figure{aspect-ratio:276/360}
-    .gallery figcaption{left:18px;bottom:16px;font-size:11px}
-  }
-  @media (max-width:600px){
-    .gallery{
-      display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;
-      -webkit-overflow-scrolling:touch;scrollbar-width:none;
-    }
-    .gallery::-webkit-scrollbar{display:none}
-    .gallery figure{flex:0 0 78vw;aspect-ratio:304/220;scroll-snap-align:start}
-    .gallery img{transform:none}
-    .gallery figure:last-child{margin-right:var(--pad)}
-  }
-  @media (max-width:420px){
-    :root{--pad:20px}
-    .hero__title{font-size:44px}
-    .hero__actions{width:100%;flex-direction:column;gap:10px}
-    .hero__actions .btn{width:100%;height:48px}
-  }
-</style>
+  </script>
 </head>
 <body>
-<a class="skip" href="#about">跳到主要内容</a>
+  <a class="skip-link" href="#main">跳到主要内容</a>
 
-<header class="nav" id="nav">
-  <div class="nav__inner">
-    <a class="brand" href="#top" aria-label="梦林树 首页">
-      <svg width="13" height="15" viewBox="0 0 13 15" fill="none" aria-hidden="true">
-        <path d="M6.5 0.5L11.6 8.2H9L12.2 13H0.8L4 8.2H1.4L6.5 0.5Z" fill="#fff"/>
-        <path d="M6.5 13V14.5" stroke="#fff" stroke-width="1.2"/>
-      </svg>
-      <span>梦林树</span>
-    </a>
-    <nav class="nav__links" aria-label="主导航">
-      <a href="#about">关于</a>
-      <a href="#work">工作</a>
-      <a href="#research">科研</a>
-      <a href="#campus">团学</a>
-      <a href="#skills">技能</a>
-      <a href="#contact">联系</a>
-    </nav>
-    <a class="nav__mail" href="mailto:jiaxu.lin@hotmail.com">jiaxu.lin@hotmail.com</a>
-    <button class="nav__toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="navPanel">
-      <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
-        <path d="M0 1H18M0 6H18M0 11H18" stroke="currentColor" stroke-width="1.2"/>
-      </svg>
-    </button>
-  </div>
-</header>
-<div class="nav__panel" id="navPanel">
-  <a href="#about">关于</a>
-  <a href="#work">工作</a>
-  <a href="#research">科研</a>
-  <a href="#campus">团学</a>
-  <a href="#skills">技能</a>
-  <a href="#contact">联系</a>
-</div>
-<div class="nav-spacer"></div>
+  <!-- SVG icon sprite -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-tree" viewBox="0 0 28 28">
+      <path d="M14 2.8c.8 2.7 2.2 4.8 4.6 6.7-1.3.2-2.4.3-3.3.3 1.5 1.6 3.3 3 5.8 4.3-1.6.4-3 .6-4.4.6 1.5 1.7 3.6 3.2 6.3 4.6H4.9c2.7-1.4 4.8-2.9 6.3-4.6-1.4 0-2.8-.2-4.4-.6 2.5-1.3 4.3-2.7 5.8-4.3-.9 0-2-.1-3.3-.3C11.8 7.6 13.2 5.5 14 2.8Z" fill="currentColor"/>
+      <path d="M14 19v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20">
+      <path d="M3.5 10h12M11 5.5l4.5 4.5L11 14.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 20 20">
+      <path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 20 20">
+      <path d="M10 3v10M6 9.5l4 4 4-4M4 17h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 20 20">
+      <path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 20 20">
+      <path d="M3.5 7h13M3.5 13h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 20 20">
+      <rect x="7.2" y="7.2" width="8.8" height="8.8" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M12.8 7.2V5.9a1.9 1.9 0 0 0-1.9-1.9H6a1.9 1.9 0 0 0-1.9 1.9v4.9A1.9 1.9 0 0 0 6 12.7h1.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 20 20">
+      <path d="m4.5 10.5 3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-expand" viewBox="0 0 20 20">
+      <path d="M8 4H4v4M12 4h4v4M8 16H4v-4M12 16h4v-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 20 20">
+      <path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 20 20">
+      <path d="m12.5 4.5-5 5.5 5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 20 20">
+      <path d="m7.5 4.5 5 5.5-5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 20 20">
+      <circle cx="9" cy="9" r="5.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="m13 13 3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+  </svg>
 
-<main id="top">
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav">
+      <a class="brand" href="#main">
+        <svg class="brand__mark" aria-hidden="true"><use href="#i-tree"></use></svg>
+        <span class="brand__word">梦林树</span>
+        <span class="brand__slash" aria-hidden="true">/</span>
+        <span class="brand__sub">林嘉煦</span>
+      </a>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero__copy">
-        <p class="eyebrow">morningtree.cn</p>
-        <h1 class="hero__title">梦林树</h1>
-        <p class="hero__sub">林嘉煦 · 文旅规划 / 环境工程 / 内容与设计</p>
-        <p class="hero__lead">在四川旅游规划设计研究院做文旅规划，主持过省级科研课题，也为景区与度假区做过创建、迎检与申报。相信一个地方的价值，需要被准确地讲述。</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#work">查看工作经历</a>
-          <a class="btn btn--ghost" href="assets/resume.docx" download="林嘉煦-简历.docx">下载简历</a>
-        </div>
-      </div>
-    </div>
-    <figure class="figure hero__figure">
-      <img src="assets/hero-1600.jpg"
-           srcset="assets/hero-800.jpg 800w, assets/hero-1600.jpg 1600w, assets/hero-2400.jpg 2400w"
-           sizes="100vw" width="2400" height="1600" fetchpriority="high" decoding="async"
-           alt="清晨的山谷，远处雪山与针叶林">
-      <figcaption class="figure__caption">山谷 · 初晴</figcaption>
-    </figure>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="section about" id="about">
-    <div class="wrap">
-      <div class="about__inner">
-        <p class="label">01 / 关于</p>
-        <h2 class="about__statement">把地方的价值，讲成别人听得懂的话。</h2>
-        <p class="about__body">环境工程出身，做的是文旅规划。大学期间担任团委副书记，累计获得奖学金与科研竞赛奖项 68 项，发展素质专业排名第一。任职四川旅游规划设计研究院期间，深度参与规划编制、景区与度假区创建、奖补申报，并主持完成省文旅厅科研课题。</p>
-        <div class="stats">
-          <div class="stat"><b>68</b><span>累计奖项与荣誉</span></div>
-          <div class="stat"><b>4</b><span>国家级奖项</span></div>
-          <div class="stat"><b>10</b><span>省级奖项</span></div>
-          <div class="stat"><b>1</b><span>省文旅厅科研课题</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORK -->
-  <section class="section dark" id="work">
-    <div class="wrap">
-      <div class="work__head">
-        <div class="work__meta">
-          <p class="label">02 / 工作经历</p>
-          <p class="work__period">2025 — 2026</p>
-        </div>
-        <h2 class="work__company">四川旅游规划设计研究院</h2>
-        <p class="work__tagline">文旅规划编制 · 景区与度假区创建 · 奖补申报 · 课题研究</p>
-      </div>
-      <div class="work__grid">
-        <article class="work__item">
-          <h3>文旅规划编制</h3>
-          <p>参与华蓥、汶川、通江等地「十五五」文旅规划编制，承担商务对接、标书制作、现场调研与初稿撰写；驻场拉萨全域旅游规划项目，全程负责规划成果修改完善。</p>
-        </article>
-        <article class="work__item">
-          <h3>景区与度假区创建</h3>
-          <p>负责阿署达四季花海景区创 4A、四方山康养度假区创省级旅游度假区的资料编制、现场迎检、推荐报告与整改报告撰写；参与泸沽湖创建国家级旅游度假区的现场调研与资料整理。</p>
-        </article>
-        <article class="work__item">
-          <h3>文旅奖补申报</h3>
-          <p>巴城记忆·1958 文创产业园、德嘉·葡萄里酒庄、兴海花卉产业园申报省级文旅融合新场景，参与现场调研、申报资料制作及省厅汇报材料撰写。</p>
-        </article>
-        <article class="work__item">
-          <h3>课题研究</h3>
-          <p>主持完成四川省文化和旅游厅科研课题《四川地域美食提振旅游消费的机理及路径研究》，独立负责框架设计、调研与结题报告。</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- GALLERY（在地影像） -->
-  <section class="gallery" aria-label="在地影像">
-    <figure>
-      <img src="assets/places/scene-01-1400.jpg"
-           srcset="assets/places/scene-01-700.jpg 700w, assets/places/scene-01-1400.jpg 1400w"
-           sizes="(max-width:600px) 78vw, 33vw" width="1400" height="933" loading="lazy" decoding="async"
-           alt="云海之上露出的雪山山脊">
-      <figcaption>云海 · 06:20</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/places/scene-02-1400.jpg"
-           srcset="assets/places/scene-02-700.jpg 700w, assets/places/scene-02-1400.jpg 1400w"
-           sizes="(max-width:600px) 78vw, 33vw" width="1400" height="933" loading="lazy" decoding="async"
-           alt="晨雾散开的高地山谷与盘山路">
-      <figcaption>山谷 · 14:10</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/places/scene-03-1400.jpg"
-           srcset="assets/places/scene-03-700.jpg 700w, assets/places/scene-03-1400.jpg 1400w"
-           sizes="(max-width:600px) 78vw, 33vw" width="1400" height="933" loading="lazy" decoding="async"
-           alt="雪线之上的银河与针叶林">
-      <figcaption>星河 · 22:40</figcaption>
-    </figure>
-  </section>
-
-  <!-- RESEARCH -->
-  <section class="section" id="research">
-    <div class="wrap">
-      <div class="research__head">
-        <p class="label">03 / 科研竞赛</p>
-        <h2 class="h2">三件事，都是从零开始。</h2>
-        <p class="subhead">从实验室方案到商业计划书，负责人的位置都站过一遍。</p>
-      </div>
-      <div class="research__grid">
-        <article class="card">
-          <p class="badge">国家级 · 重点扶持</p>
-          <h3>金土地</h3>
-          <p class="card__sub">废弃物防治沙漠化土壤技术</p>
-          <p>以废弃物制备生态改良剂治理沙化土壤，与清华大学项目一同入选「中国大学生环保创新培育计划」全国重点扶持项目。</p>
-          <p class="card__role">负责人</p>
-        </article>
-        <article class="card">
-          <p class="badge">省级 · 银奖</p>
-          <h3>渣滓创造渣值</h3>
-          <p class="card__sub">冶炼渣智慧资源化</p>
-          <p>围绕高钛高炉渣资源化利用，提出金红石型二氧化钛制备方案，组建团队成立公司，完成商业计划书与商业路演。获四川省国际「互联网+」大赛高教主赛道银奖。</p>
-          <p class="card__role">负责人</p>
-        </article>
-        <article class="card">
-          <p class="badge">省级 · 三等奖</p>
-          <h3>升钟水库</h3>
-          <p class="card__sub">基于水质评价的生态修复方法</p>
-          <p>对升钟水库进行水质监测与评价，提出生态修复方法，以第一作者完成论文，获「康德杯」四川省大学生生物与环境科技创新大赛三等奖。</p>
-          <p class="card__role">负责人 · 第一作者</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- EDU + CAMPUS -->
-  <section class="section edu" id="campus">
-    <div class="wrap">
-      <div class="edu__grid">
-        <div class="col">
-          <p class="label">04 / 教育经历</p>
-          <article class="entry">
-            <div class="entry__row"><h3>西南科技大学</h3><time>2020 — 2024</time></div>
-            <p class="entry__sub">环境与资源学院 · 环境工程 · 工学学士</p>
-            <p>经选拔进入教育部「卓越工程师教育培养计划」环境工程卓越班，专业成绩前 30%；在固体废弃物处理与资源化教育部重点实验室完成三篇综述论文并结业，获光谱仪上机操作证书。</p>
-          </article>
-          <article class="entry">
-            <div class="entry__row"><h3>成都七中</h3><time>2013 — 2019</time></div>
-            <p class="entry__sub">初中部 · 高中部</p>
-            <p>获全国中学生生物联赛国家级三等奖、全国中学生物理竞赛省级二等奖。</p>
-          </article>
-        </div>
-        <div class="col">
-          <p class="label" id="campus-label">05 / 团学实践</p>
-          <article class="entry">
-            <div class="entry__row"><h3>分团委 学生副书记</h3><time>2021 — 2024</time></div>
-            <p class="entry__sub">共青团西南科技大学环境与资源学院分委员会</p>
-            <p>主导编撰《团学手册》《团学工作流程规范》，任期内学院获评「红旗团委」「先进学生会」「十佳志愿者服务队」，连续四年获校级「优秀团员」「优秀团学干部」。</p>
-          </article>
-          <article class="entry">
-            <div class="entry__row"><h3>心翼第二课堂</h3><time>连续三年</time></div>
-            <p class="entry__sub">方水小学支教 · 北川陈家坝镇畜禽粪污资源化调研</p>
-            <p>开展素质拓展教学，调研当地养殖粪污处理情况；活动连续三年获学校表彰，被腾讯新闻等多家媒体报道。</p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section class="section" id="skills">
-    <div class="wrap">
-      <p class="label">06 / 技能与兴趣</p>
-      <h2 class="h2" style="margin-top:16px">会用的工具，和喜欢的事。</h2>
-      <div class="spec">
-        <div class="spec__row"><p class="spec__key">工作技能</p><p class="spec__val">飞书　·　AI 应用　·　C1 机动车驾驶证　·　英语 CET-4</p></div>
-        <div class="spec__row"><p class="spec__key">文案视频</p><p class="spec__val">Office　·　Canva　·　Premiere　·　剪映</p></div>
-        <div class="spec__row"><p class="spec__key">设计制图</p><p class="spec__val">AutoCAD　·　CASS　·　理正深基坑　·　天正给排水　·　奥维地图　·　Photoshop</p></div>
-        <div class="spec__row"><p class="spec__key">体育运动</p><p class="spec__val">桥牌第一名　·　篮球第三名　·　200m 第四名（院级）</p></div>
-        <div class="spec__row"><p class="spec__key">绘画摄影</p><p class="spec__val">国画七级　·　全国绘画比赛一等奖</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section dark contact" id="contact">
-    <div class="wrap">
-      <div class="contact__inner">
-        <p class="label">07 / 联系</p>
-        <h2 class="contact__title">如果你也在做地方的事，聊聊。</h2>
-        <p class="contact__sub">成都 · 文旅规划 / 内容与设计 / 新机会</p>
-        <div class="contact__actions">
-          <a class="btn btn--dark-primary" href="mailto:jiaxu.lin@hotmail.com">jiaxu.lin@hotmail.com</a>
-          <a class="btn btn--ghost-dark btn--dark-ghost" href="tel:+8615520581058">155 2058 1058</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer__top">
-      <div class="footer__brand"><b>梦林树</b><span>morningtree.cn</span></div>
-      <nav class="footer__links" aria-label="页脚导航">
-        <a href="#about">关于</a>
-        <a href="#work">工作</a>
-        <a href="#research">科研</a>
-        <a href="#campus">团学</a>
-        <a href="#skills">技能</a>
+      <nav class="nav__links" aria-label="主导航">
+        <a href="#about" data-nav="about">关于</a>
+        <a href="#work" data-nav="work">项目</a>
+        <a href="#experience" data-nav="experience">经历</a>
+        <a href="#honors" data-nav="honors">荣誉</a>
+        <a href="#contact" data-nav="contact">联系</a>
       </nav>
-      <a class="footer__mail" href="mailto:jiaxu.lin@hotmail.com">jiaxu.lin@hotmail.com</a>
+
+      <div class="nav__actions">
+        <a class="nav__resume" href="assets/docs/lin-jiaxu-resume-2026.pdf" download="林嘉煦-简历-2026.pdf" type="application/pdf">
+          <span>简历</span>
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"></use></svg>
+        </a>
+        <button class="nav__toggle" type="button" id="menuToggle" aria-label="打开菜单" aria-haspopup="dialog" aria-controls="mobileNav" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
     </div>
-    <div class="footer__rule"></div>
-    <div class="footer__legal">
-      <span>林嘉煦　·　morningtree.cn　·　2026</span>
-      <span>成都 · 中国</span>
+  </header>
+
+  <main id="main">
+    <!-- ───────────────────────────── HERO ───────────────────────────── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__aura" aria-hidden="true"></div>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow hero-enter" style="--enter:.05s">
+            <span class="status-dot" aria-hidden="true"></span>
+            林嘉煦 · 文旅规划 / 环境工程
+          </p>
+          <h1 class="hero__title hero-enter" id="hero-title" style="--enter:.12s">
+            把地方的价值，<br><span>讲成别人<br>听得懂的话。</span>
+          </h1>
+          <p class="hero__lead hero-enter" style="--enter:.22s">
+            2025—2026 年在四川旅游规划设计研究院，参与 8 地「十五五」文旅规划、景区与度假区创建申报、文旅奖补与品牌申报；<span class="nowrap">同时负责省文旅厅科研课题</span>。
+          </p>
+          <div class="hero__actions hero-enter" style="--enter:.30s">
+            <a class="btn btn--primary" href="#work">
+              查看代表项目
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+            <a class="btn btn--ghost" href="assets/docs/lin-jiaxu-resume-2026.pdf" download="林嘉煦-简历-2026.pdf" type="application/pdf">
+              下载简历
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"></use></svg>
+            </a>
+          </div>
+          <p class="hero__note hero-enter" style="--enter:.36s">PDF 简历 · 2026.03 原始投递版</p>
+        </div>
+
+        <div class="hero__visual hero-enter" style="--enter:.18s">
+          <figure class="hero__photo">
+            <img src="assets/images/hero-1600.webp"
+                 srcset="assets/images/hero-800.webp 800w, assets/images/hero-1600.webp 1600w, assets/images/hero-2400.webp 2400w"
+                 sizes="(max-width: 900px) 92vw, 46vw"
+                 width="2400" height="1600" fetchpriority="high" decoding="async"
+                 alt="晨光下的雪山、山谷与针叶林">
+            <span class="hero__place"><span class="status-dot status-dot--light" aria-hidden="true"></span>成都 · 中国</span>
+          </figure>
+          <div class="hero__card">
+            <img class="hero__avatar" src="assets/images/portrait-480.webp"
+                 srcset="assets/images/portrait-480.webp 480w, assets/images/portrait-960.webp 960w"
+                 sizes="56px" width="480" height="600" alt="林嘉煦">
+            <div class="hero__card-text">
+              <strong>林嘉煦</strong>
+              <span>文旅规划 · 环境工程</span>
+            </div>
+            <span class="hero__card-year">2025—2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap hero__foot">
+        <a class="hero__scroll" href="#about">
+          <span>向下，认识我</span>
+          <span class="hero__scroll-line" aria-hidden="true"></span>
+        </a>
+        <p class="hero__caption">题图摄影来自 Unsplash · 仅作氛围展示，非项目实景</p>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── NUMBERS ───────────────────────────── -->
+    <section class="numbers" aria-label="工作概览">
+      <div class="wrap">
+        <div class="numbers__grid" data-reveal>
+          <div class="metric">
+            <p class="metric__num"><span data-count="19">19</span></p>
+            <p class="metric__label">参与文旅项目</p>
+          </div>
+          <div class="metric">
+            <p class="metric__num"><span data-count="12">12</span></p>
+            <p class="metric__label">规划编制项目</p>
+          </div>
+          <div class="metric">
+            <p class="metric__num"><span data-count="3">3</span></p>
+            <p class="metric__label">景区 / 度假区创建</p>
+          </div>
+          <div class="metric">
+            <p class="metric__num"><span data-count="4">4</span></p>
+            <p class="metric__label">文旅奖补 / 品牌申报</p>
+          </div>
+          <div class="metric">
+            <p class="metric__num"><span data-count="1">1</span></p>
+            <p class="metric__label">省文旅厅科研课题</p>
+          </div>
+        </div>
+        <p class="numbers__note" data-reveal>依据《四川旅游规划设计研究院参与项目情况》统计，截至 2026.04。</p>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── ABOUT ───────────────────────────── -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="about__grid">
+          <div class="about__intro" data-reveal>
+            <p class="label">01 / 关于</p>
+            <h2 class="h2" id="about-title">把复杂的事，<br>讲清楚，落下去。</h2>
+            <div class="about__body">
+              <p>我是林嘉煦，环境工程本科出身，文旅规划从业者。2024 年毕业于西南科技大学，2025—2026 年在四川旅游规划设计研究院工作。</p>
+              <p>环境工程的训练，让我习惯用数据和证据看问题；文旅规划，则让我学会把资源、历史与人的感受，组织成一个可以执行的故事。工作以来，参与 19 个文旅项目，也负责过省文旅厅科研课题。</p>
+              <p class="about__human">工作之外，喜欢国画、摄影和桥牌——也喜欢在路上，观察一个地方本来的样子。</p>
+            </div>
+            <div class="about__sign">
+              <img src="assets/images/portrait-480.webp" srcset="assets/images/portrait-480.webp 480w, assets/images/portrait-960.webp 960w" sizes="44px" width="480" height="600" alt="" loading="lazy" decoding="async">
+              <span>林嘉煦 · 成都</span>
+            </div>
+          </div>
+
+          <div class="about__principles" data-reveal style="--delay:.12s">
+            <p class="kicker">我做事的方式</p>
+            <ol class="principle-list">
+              <li class="principle">
+                <span class="principle__no">01</span>
+                <div>
+                  <h3>现场</h3>
+                  <p>先到现场去，理解真实的资源、人与约束。</p>
+                </div>
+              </li>
+              <li class="principle">
+                <span class="principle__no">02</span>
+                <div>
+                  <h3>结构</h3>
+                  <p>把复杂的材料，整理成清晰的判断与路径。</p>
+                </div>
+              </li>
+              <li class="principle">
+                <span class="principle__no">03</span>
+                <div>
+                  <h3>表达</h3>
+                  <p>让规划、报告和汇报，都能被准确理解。</p>
+                </div>
+              </li>
+              <li class="principle">
+                <span class="principle__no">04</span>
+                <div>
+                  <h3>落地</h3>
+                  <p>跟进创建、迎检、整改与结题，不止于文本。</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── WORK ───────────────────────────── -->
+    <section class="section section--dark work" id="work" aria-labelledby="work-title">
+      <div class="work__glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="section-head section-head--on-dark" data-reveal>
+          <div>
+            <p class="label label--on-dark">02 / 代表项目</p>
+            <h2 class="h2 h2--on-dark" id="work-title">把规划，做到现场。</h2>
+          </div>
+          <p class="section-head__lead">2025—2026，在四川旅游规划设计研究院参与 19 个文旅项目，并负责 1 项省文旅厅科研课题。以下五个切面，关于规划、创建、申报与研究。</p>
+        </div>
+
+        <div class="work-grid">
+          <!-- 01 拉萨 -->
+          <a class="project-card project-card--feature" href="#project-lasa" data-project="lasa" data-reveal>
+            <div class="project-card__visual">
+              <img src="assets/art/lasa-800.webp"
+                   srcset="assets/art/lasa-800.webp 800w, assets/art/lasa-1600.webp 1600w"
+                   sizes="(max-width: 700px) 92vw, (max-width: 1024px) 92vw, 56vw"
+                   width="1600" height="1000" loading="lazy" decoding="async" alt="">
+              <span class="project-card__index">01</span>
+              <span class="project-card__chip">规划编制</span>
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__meta">拉萨 <span aria-hidden="true">·</span> 2025—2026</p>
+              <h3>拉萨全域旅游规划</h3>
+              <p class="project-card__desc">驻场服务，负责规划成果修改完善。</p>
+              <span class="project-card__more">查看项目 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </div>
+          </a>
+
+          <!-- 02 阿署达 -->
+          <a class="project-card project-card--side" href="#project-asheda" data-project="asheda" data-reveal style="--delay:.08s">
+            <div class="project-card__visual">
+              <img src="assets/art/asheda-800.webp"
+                   srcset="assets/art/asheda-800.webp 800w, assets/art/asheda-1600.webp 1600w"
+                   sizes="(max-width: 700px) 92vw, (max-width: 1024px) 46vw, 38vw"
+                   width="1600" height="1000" loading="lazy" decoding="async" alt="">
+              <span class="project-card__index">02</span>
+              <span class="project-card__chip">创建申报</span>
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__meta">阿署达 <span aria-hidden="true">·</span> 2025—2026</p>
+              <h3>阿署达四季花海景区创 4A</h3>
+              <p class="project-card__desc">从申报资料到现场迎检，再到省检与整改报告。</p>
+              <span class="project-card__more">查看项目 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </div>
+          </a>
+
+          <!-- 03 巴城记忆 -->
+          <a class="project-card project-card--side" href="#project-bacheng" data-project="bacheng" data-reveal style="--delay:.14s">
+            <div class="project-card__visual">
+              <img src="assets/art/bacheng-800.webp"
+                   srcset="assets/art/bacheng-800.webp 800w, assets/art/bacheng-1600.webp 1600w"
+                   sizes="(max-width: 700px) 92vw, (max-width: 1024px) 46vw, 38vw"
+                   width="1600" height="1000" loading="lazy" decoding="async" alt="">
+              <span class="project-card__index">03</span>
+              <span class="project-card__chip">奖补申报</span>
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__meta">巴城记忆·1958 <span aria-hidden="true">·</span> 2025—2026</p>
+              <h3>巴城记忆·1958 文创产业园</h3>
+              <p class="project-card__desc">省级文旅融合新场景申报：现场调研、申报资料与省厅汇报材料。</p>
+              <span class="project-card__more">查看项目 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </div>
+          </a>
+
+          <!-- 04 十五五 -->
+          <a class="project-card project-card--wide" href="#project-plan155" data-project="plan155" data-reveal>
+            <div class="project-card__visual">
+              <img src="assets/art/plan155-800.webp"
+                   srcset="assets/art/plan155-800.webp 800w, assets/art/plan155-1600.webp 1600w"
+                   sizes="(max-width: 700px) 92vw, (max-width: 1024px) 46vw, 32vw"
+                   width="1600" height="1000" loading="lazy" decoding="async" alt="">
+              <span class="project-card__index">04</span>
+              <span class="project-card__chip">规划编制</span>
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__meta">八地规划 <span aria-hidden="true">·</span> 2025—2026</p>
+              <h3>「十五五」文旅规划</h3>
+              <p class="project-card__desc">参与华蓥、邻水、通江、汶川等八地规划，承担调研、资料、初稿与汇报材料等工作。</p>
+              <span class="project-card__more">查看项目 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </div>
+          </a>
+
+          <!-- 05 美食课题 -->
+          <a class="project-card project-card--end" href="#project-food" data-project="food" data-reveal style="--delay:.08s">
+            <div class="project-card__visual">
+              <img src="assets/art/food-800.webp"
+                   srcset="assets/art/food-800.webp 800w, assets/art/food-1600.webp 1600w"
+                   sizes="(max-width: 700px) 92vw, (max-width: 1024px) 46vw, 38vw"
+                   width="1600" height="1000" loading="lazy" decoding="async" alt="">
+              <span class="project-card__index">05</span>
+              <span class="project-card__chip">课题研究</span>
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__meta">省文旅厅科研项目 <span aria-hidden="true">·</span> 2025—2026</p>
+              <h3>四川地域美食提振旅游消费</h3>
+              <p class="project-card__desc">负责《四川地域美食提振旅游消费的机理及路径研究》并完成结题。</p>
+              <span class="project-card__more">查看项目 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </div>
+          </a>
+        </div>
+
+        <p class="work__note" data-reveal>项目封面为原创意象插画，非项目实景，不代表真实地理形态。</p>
+
+        <details class="project-index" id="projectIndexDetails" data-reveal>
+          <summary>
+            <span class="project-index__title">完整项目清单</span>
+            <span class="project-index__meta">19 个文旅项目 <span class="project-index__sep">+</span> 2 项研究 / 活动</span>
+            <span class="project-index__toggle" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-plus"></use></svg></span>
+          </summary>
+          <div class="project-index__body" id="projectIndex"></div>
+          <p class="project-index__note">依据《四川旅游规划设计研究院参与项目情况》整理，截至 2026.04。各项目具体工作以原始清单为准。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── INTERLUDE / GALLERY ───────────────────────────── -->
+    <section class="interlude" id="interlude" aria-labelledby="interlude-title">
+      <div class="wrap">
+        <div class="interlude__head" data-reveal>
+          <div>
+            <p class="label">03 / 途中</p>
+            <h2 class="h2" id="interlude-title">地方，是规划的起点。</h2>
+          </div>
+          <p class="interlude__lead">规划从看见开始。山野、云海、星河，是途中，也是提醒：先理解一个地方，再谈改变它。</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="interlude__grid" data-reveal>
+          <button class="shot" type="button" data-lightbox="0" data-caption="云海 · 晨光落在山脊上">
+            <img src="assets/images/scene-01-800.webp"
+                 srcset="assets/images/scene-01-800.webp 800w, assets/images/scene-01-1400.webp 1400w"
+                 sizes="(max-width: 700px) 78vw, 32vw" width="1400" height="933" loading="lazy" decoding="async"
+                 alt="晨光中从云海露出的雪山山脊">
+            <span class="shot__index">01</span>
+            <span class="shot__cap"><span>云海</span><small>Mountain sea</small></span>
+            <span class="shot__expand" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-expand"></use></svg></span>
+            <span class="sr-only">放大查看</span>
+          </button>
+          <button class="shot" type="button" data-lightbox="1" data-caption="山谷 · 尺度之外的安静">
+            <img src="assets/images/scene-02-800.webp"
+                 srcset="assets/images/scene-02-800.webp 800w, assets/images/scene-02-1400.webp 1400w"
+                 sizes="(max-width: 700px) 78vw, 32vw" width="1400" height="834" loading="lazy" decoding="async"
+                 alt="晨雾散开的高地山谷与蜿蜒的盘山路">
+            <span class="shot__index">02</span>
+            <span class="shot__cap"><span>山谷</span><small>Valley in mist</small></span>
+            <span class="shot__expand" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-expand"></use></svg></span>
+            <span class="sr-only">放大查看</span>
+          </button>
+          <button class="shot" type="button" data-lightbox="2" data-caption="星河 · 夜晚也有方向">
+            <img src="assets/images/scene-03-800.webp"
+                 srcset="assets/images/scene-03-800.webp 800w, assets/images/scene-03-1400.webp 1400w"
+                 sizes="(max-width: 700px) 78vw, 32vw" width="1400" height="934" loading="lazy" decoding="async"
+                 alt="雪线之上的银河与针叶林">
+            <span class="shot__index">03</span>
+            <span class="shot__cap"><span>星河</span><small>A sky full of stars</small></span>
+            <span class="shot__expand" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-expand"></use></svg></span>
+            <span class="sr-only">放大查看</span>
+          </button>
+        </div>
+        <p class="interlude__credit" data-reveal>Photos via <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash</a> · 仅作氛围展示，非项目实景。</p>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── EXPERIENCE ───────────────────────────── -->
+    <section class="section experience" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-head section-head--split" data-reveal>
+          <div>
+            <p class="label">04 / 经历</p>
+            <h2 class="h2" id="experience-title">从校园，到项目现场。</h2>
+          </div>
+          <div class="section-head__side">
+            <p class="section-head__lead">工作、教育、团学与实践——三条线，构成了现在的我。</p>
+            <a class="text-link" href="assets/docs/lin-jiaxu-resume-2026.pdf" download="林嘉煦-简历-2026.pdf" type="application/pdf">
+              下载完整简历
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline__item" data-reveal>
+            <div class="timeline__when">
+              <span class="timeline__date">2025 — 2026</span>
+              <span class="timeline__tag">工作</span>
+            </div>
+            <div class="timeline__body">
+              <div class="timeline__head">
+                <h3>四川旅游规划设计研究院</h3>
+                <span class="timeline__role">文旅规划</span>
+              </div>
+              <p class="timeline__sub">规划编制 · 景区与度假区创建申报 · 文旅奖补与品牌申报 · 课题研究</p>
+              <p>参与 19 个文旅项目，负责省文旅厅科研课题；另参与 2026 年新春活动方案、西双版纳考察方案编制。从「十五五」规划、景区与度假区创建申报，到省级文旅融合新场景申报，再到科研课题，参与项目不同阶段的工作。</p>
+              <ul class="tag-list" aria-label="工作关键词">
+                <li>驻场拉萨</li>
+                <li>景区与度假区创建申报</li>
+                <li>文旅奖补与品牌申报</li>
+                <li>省文旅厅课题</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline__item" data-reveal>
+            <div class="timeline__when">
+              <span class="timeline__date">2020 — 2024</span>
+              <span class="timeline__tag">教育</span>
+            </div>
+            <div class="timeline__body">
+              <div class="timeline__head">
+                <h3>西南科技大学</h3>
+                <span class="timeline__role">环境工程 · 工学学士</span>
+              </div>
+              <p class="timeline__sub">环境与资源学院 · 获「优秀毕业生」</p>
+              <p>经选拔进入教育部「卓越工程师教育培养计划」环境工程卓越班，专业成绩前 30%；参加固体废物处理与资源化教育部重点实验室创新实践班，完成三篇综述并结业；获等离子体发射光谱仪操作及上机证书。</p>
+              <ul class="tag-list" aria-label="教育关键词">
+                <li>卓越工程师班</li>
+                <li>专业前 30%</li>
+                <li>三篇综述</li>
+                <li>优秀毕业生</li>
+              </ul>
+              <p class="timeline__minor"><strong>成都七中 · 初中部 / 高中部</strong>　2013—2019</p>
+            </div>
+          </li>
+
+          <li class="timeline__item" data-reveal>
+            <div class="timeline__when">
+              <span class="timeline__date">2022.09 — 2023.09</span>
+              <span class="timeline__tag">团学</span>
+            </div>
+            <div class="timeline__body">
+              <div class="timeline__head">
+                <h3>环境与资源学院分团委</h3>
+                <span class="timeline__role">学生副书记</span>
+              </div>
+              <p class="timeline__sub">分管组织、科技、实践与青年志愿服务</p>
+              <p>主导编撰《团学手册》《团学工作流程规范》。任期内学院获评「红旗团委」「先进学生会」「十佳志愿者服务队」。获校级「优秀团员」「优秀团学干部」等荣誉。</p>
+              <p class="timeline__minor">此前：学院分团委办公室副主任（2021.09—2022.06）· 校团委办公室干事（2020.09—2021.06）</p>
+            </div>
+          </li>
+
+          <li class="timeline__item" data-reveal>
+            <div class="timeline__when">
+              <span class="timeline__date">本科期间</span>
+              <span class="timeline__tag">实践</span>
+            </div>
+            <div class="timeline__body">
+              <div class="timeline__head">
+                <h3>心翼第二课堂 · 支教与调研</h3>
+                <span class="timeline__role">支教志愿者 / 调研成员</span>
+              </div>
+              <p>参与方水小学支教志愿服务，开展素质拓展教学；赴北川羌族自治县陈家坝镇开展畜禽粪污资源化利用调研。连续三年获学校寒暑假社会实践活动表彰，相关实践曾被多家媒体报道。</p>
+              <ul class="tag-list" aria-label="实践关键词">
+                <li>方水小学支教</li>
+                <li>北川陈家坝调研</li>
+                <li>连续三年社会实践表彰</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <div class="toolbox" data-reveal>
+          <p class="kicker toolbox__kicker">工具箱 / Toolbox</p>
+          <div class="toolbox__grid">
+            <div class="toolbox__card">
+              <h3>工作与协作</h3>
+              <p>飞书 · AI 应用 · Office</p>
+            </div>
+            <div class="toolbox__card">
+              <h3>视觉与表达</h3>
+              <p>Canva · Premiere · 剪映 · Photoshop</p>
+            </div>
+            <div class="toolbox__card">
+              <h3>制图与工程</h3>
+              <p>AutoCAD · CASS · 奥维地图 · 理正深基坑 · 天正给排水</p>
+            </div>
+            <div class="toolbox__card">
+              <h3>工作之外</h3>
+              <p>国画七级 · 摄影 · 桥牌第一名 · 篮球第三名 · 200m 第四名（院级）</p>
+            </div>
+          </div>
+          <p class="toolbox__note">证书：CET-4 · C1 机动车驾驶证 · Thermo Fisher iCAP 6500 光谱仪操作及上机证书</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── HONORS ───────────────────────────── -->
+    <section class="section honors" id="honors" aria-labelledby="honors-title">
+      <div class="wrap">
+        <div class="section-head section-head--split" data-reveal>
+          <div>
+            <p class="label">05 / 荣誉</p>
+            <h2 class="h2" id="honors-title">一些被记住的时刻。</h2>
+          </div>
+          <div class="section-head__side">
+            <p class="section-head__lead">从实验室到答辩台，从学生工作到项目现场。部分荣誉与竞赛，以及可展开的 41 条荣誉档案。</p>
+          </div>
+        </div>
+
+        <div class="honors-grid">
+          <button class="honor-card honor-card--feature" type="button" data-honor-query="环保创新培育" data-reveal>
+            <span class="honor-card__top">
+              <span class="honor-card__level">国家级 · 重点扶持</span>
+              <span class="honor-card__year">2023.01</span>
+            </span>
+            <span class="honor-card__kicker">中国大学生环保创新培育计划</span>
+            <span class="honor-card__title">金土地</span>
+            <span class="honor-card__desc">利用废弃物制备生态改良剂，治理沙化土壤。与清华大学「KnowCarbon 碳服务平台」项目一同入选重点扶持项目。</span>
+            <span class="honor-card__foot">
+              <span>负责人</span>
+              <span class="honor-card__more">查看记录 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+            </span>
+          </button>
+
+          <button class="honor-card honor-card--silver" type="button" data-honor-query="互联网+" data-reveal style="--delay:.06s">
+            <span class="honor-card__top">
+              <span class="honor-card__level">省级 · 银奖</span>
+              <span class="honor-card__year">2022.11</span>
+            </span>
+            <span class="honor-card__kicker">第八届四川省国际「互联网+」大学生创新创业大赛</span>
+            <span class="honor-card__title">渣滓创造渣值</span>
+            <span class="honor-card__desc">围绕高钛高炉渣资源化利用，提出金红石型二氧化钛制备方案，完成商业计划书与路演。</span>
+            <span class="honor-card__foot">
+              <span>负责人 · 高教主赛道</span>
+              <span class="honor-card__more">查看记录 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+            </span>
+          </button>
+
+          <button class="honor-card honor-card--paper" type="button" data-honor-query="生物与环境" data-reveal style="--delay:.1s">
+            <span class="honor-card__top">
+              <span class="honor-card__level">省级 · 三等奖</span>
+              <span class="honor-card__year">2022.11</span>
+            </span>
+            <span class="honor-card__kicker">第八届「康德杯」四川省大学生生物与环境科技创新大赛</span>
+            <span class="honor-card__title">升钟水库生态修复</span>
+            <span class="honor-card__desc">开展水质监测与评价，提出生态修复方法；以第一作者完成论文。</span>
+            <span class="honor-card__foot">
+              <span>第一作者</span>
+              <span class="honor-card__more">查看记录 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+            </span>
+          </button>
+
+          <button class="honor-card honor-card--paper" type="button" data-honor-query="环保科普" data-reveal style="--delay:.14s">
+            <span class="honor-card__top">
+              <span class="honor-card__level">省级 · 二等奖</span>
+              <span class="honor-card__year">2021.11</span>
+            </span>
+            <span class="honor-card__kicker">第五届四川省大学生环保科普创意大赛</span>
+            <span class="honor-card__title">零碳城市</span>
+            <span class="honor-card__desc">个人科普作品；同届团队作品《矿山生态修复》获三等奖。</span>
+            <span class="honor-card__foot">
+              <span>个人作品</span>
+              <span class="honor-card__more">查看记录 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+            </span>
+          </button>
+
+          <button class="honor-card honor-card--paper" type="button" data-honor-query="优秀毕业生" data-reveal style="--delay:.18s">
+            <span class="honor-card__top">
+              <span class="honor-card__level">校市级 · 荣誉称号</span>
+              <span class="honor-card__year">2024.06</span>
+            </span>
+            <span class="honor-card__kicker">西南科技大学</span>
+            <span class="honor-card__title">优秀毕业生</span>
+            <span class="honor-card__desc">2024 届优秀毕业生，环境工程本科。在校期间获校级「优秀团员」「优秀团学干部」等荣誉。</span>
+            <span class="honor-card__foot">
+              <span>本科期间</span>
+              <span class="honor-card__more">查看记录 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="honors-foot" data-reveal>
+          <div>
+            <p class="honors-foot__title">还有更多，在档案里。</p>
+            <p class="honors-foot__note">依据最新《获奖情况统计表》整理，共 41 条记录，涵盖学科竞赛、荣誉与奖学金、证书。<br>该表未含体育类及部分其他荣誉，不代表全部获奖。</p>
+          </div>
+          <button class="btn btn--ink" type="button" id="openHonors">
+            <span>打开荣誉档案</span>
+            <span class="btn__count">41</span>
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── CONTACT ───────────────────────────── -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="contact__grid">
+          <div class="contact__copy" data-reveal>
+            <p class="label label--on-dark">06 / 联系</p>
+            <h2 class="contact__title" id="contact-title">如果你也在做地方的事，<br><span>聊聊。</span></h2>
+            <p class="contact__lead">项目合作、行业交流，或只是想认识一下，都欢迎来信。</p>
+            <div class="contact__actions">
+              <a class="btn btn--light" href="mailto:jiaxu.lin@hotmail.com">
+                写封邮件
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+              <a class="btn btn--ghost-light" href="assets/docs/lin-jiaxu-resume-2026.pdf" download="林嘉煦-简历-2026.pdf" type="application/pdf">
+                下载简历
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"></use></svg>
+              </a>
+            </div>
+            <p class="contact__where"><span class="status-dot status-dot--light" aria-hidden="true"></span>成都 · 中国 <span class="contact__dot">·</span> morningtree.cn</p>
+            <p class="contact__resume-note">简历为 2026.03 原始投递版；奖项口径以站内 41 条荣誉档案为准。</p>
+          </div>
+
+          <div class="contact-card" data-reveal style="--delay:.1s">
+            <div class="channel">
+              <span class="channel__label">邮箱</span>
+              <a class="channel__value" href="mailto:jiaxu.lin@hotmail.com">jiaxu.lin@hotmail.com</a>
+              <button class="copy-btn" type="button" data-copy="jiaxu.lin@hotmail.com" aria-label="复制邮箱地址">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+            <div class="channel">
+              <span class="channel__label">电话</span>
+              <a class="channel__value" href="tel:+8615520581058">155 2058 1058</a>
+              <button class="copy-btn" type="button" data-copy="15520581058" aria-label="复制电话号码">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+            <div class="channel">
+              <span class="channel__label">微信</span>
+              <span class="channel__value">SymphonyPoem</span>
+              <button class="copy-btn" type="button" data-copy="SymphonyPoem" aria-label="复制微信号">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+            <div class="channel channel--resume">
+              <span class="channel__label">简历</span>
+              <a class="channel__value" href="assets/docs/lin-jiaxu-resume-2026.pdf" download="林嘉煦-简历-2026.pdf" type="application/pdf">林嘉煦 · 简历 PDF <span class="channel__size">2026.03</span></a>
+              <a class="copy-btn" href="assets/docs/lin-jiaxu-resume-2026.pdf" target="_blank" rel="noopener" aria-label="在新窗口查看简历 PDF">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────────────────────────── FOOTER ───────────────────────────── -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <a class="brand brand--footer" href="#main">
+          <svg class="brand__mark" aria-hidden="true"><use href="#i-tree"></use></svg>
+          <span class="brand__word">梦林树</span>
+          <span class="brand__slash" aria-hidden="true">/</span>
+          <span class="brand__sub">morningtree.cn</span>
+        </a>
+        <nav class="footer__nav" aria-label="页脚导航">
+          <a href="#about">关于</a>
+          <a href="#work">项目</a>
+          <a href="#experience">经历</a>
+          <a href="#honors">荣誉</a>
+          <a href="#contact">联系</a>
+        </nav>
+        <a class="footer__toplink" href="#main">回到顶部 <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="footer__rule" aria-hidden="true"></div>
+      <div class="footer__bottom">
+        <span>© 2026 林嘉煦 · All rights reserved.</span>
+        <span>项目封面为原创插画；山野摄影来自 <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash</a>，仅作氛围展示，非项目实景。</span>
+        <span class="footer__meta">成都 · 中国 <span aria-hidden="true">·</span> <a href="https://github.com/MontageJourney" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+      </div>
     </div>
-  </div>
-</footer>
+  </footer>
 
-<script>
-  (function () {
-    var nav = document.getElementById('nav');
-    var toggle = document.getElementById('navToggle');
-    var panel = document.getElementById('navPanel');
+  <!-- ───────────────────────────── DIALOGS ───────────────────────────── -->
+  <!-- Project detail sheet (content rendered by JS from assets/data.js) -->
+  <dialog class="sheet sheet--project" id="projectDialog" aria-labelledby="projectDialogTitle">
+    <div class="sheet__panel">
+      <button class="sheet__close sheet__close--float" type="button" id="projectClose" aria-label="关闭项目详情">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <div class="sheet__scroll" id="projectDialogScroll"></div>
+    </div>
+  </dialog>
 
-    // 滚动后导航轻微下沉：背景更实、增加毛玻璃
-    var onScroll = function () {
-      if (window.scrollY > 8) {
-        nav.style.background = 'rgba(0,0,0,.86)';
-        nav.style.backdropFilter = 'saturate(180%) blur(20px)';
-      } else {
-        nav.style.background = '#000';
-        nav.style.backdropFilter = 'none';
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+  <!-- Honors archive -->
+  <dialog class="sheet sheet--archive" id="honorsDialog" aria-labelledby="honorsDialogTitle">
+    <div class="sheet__panel">
+      <button class="sheet__close" type="button" data-dialog-close="honorsDialog" aria-label="关闭荣誉档案">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <div class="sheet__scroll">
+        <header class="archive-head">
+          <p class="label">Honors archive</p>
+          <h2 id="honorsDialogTitle">荣誉档案</h2>
+          <p class="archive-head__sub">依据最新《获奖情况统计表》整理 · <span id="honorTotal">41</span> 条记录</p>
+        </header>
+        <div class="archive-controls">
+          <label class="archive-search">
+            <span class="sr-only">搜索荣誉档案</span>
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="honorSearch" type="search" placeholder="搜索奖项、项目或年份" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="archive-filters">
+            <div class="chip-row" id="honorCategoryFilters" role="group" aria-label="按类别筛选"></div>
+            <div class="select-wrap">
+              <label class="sr-only" for="honorLevel">按级别筛选</label>
+              <select id="honorLevel">
+                <option value="all">全部级别</option>
+                <option value="国家级">国家级</option>
+                <option value="省级">省级</option>
+                <option value="校市级">校市级</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <p class="archive-count" id="honorCount" role="status" aria-live="polite">显示 41 条</p>
+        <ol class="honor-list" id="honorList"></ol>
+        <div class="archive-empty" id="honorEmpty" hidden>
+          <p class="archive-empty__title">没有找到匹配的记录。</p>
+          <p>换个关键词，或者清空筛选再看看。</p>
+          <button class="btn btn--ghost btn--small" type="button" id="honorResetInline">清空筛选</button>
+        </div>
+        <footer class="archive-foot">
+          <p>说明：档案仅收录《获奖情况统计表》中的 41 条记录；体育类及未入表的其他记录未计入，不代表全部荣誉。</p>
+        </footer>
+      </div>
+    </div>
+  </dialog>
 
-    // 移动端菜单
-    var close = function () {
-      panel.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', '打开菜单');
-    };
-    toggle.addEventListener('click', function () {
-      var open = panel.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
-    });
-    panel.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') close();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') close();
-    });
+  <!-- Mobile navigation -->
+  <dialog class="mobile-nav" id="mobileNav" aria-label="主导航">
+    <div class="mobile-nav__top">
+      <a class="brand" href="#main" data-mobile-link>
+        <svg class="brand__mark" aria-hidden="true"><use href="#i-tree"></use></svg>
+        <span class="brand__word">梦林树</span>
+        <span class="brand__slash" aria-hidden="true">/</span>
+        <span class="brand__sub">林嘉煦</span>
+      </a>
+      <button class="mobile-nav__close" type="button" id="menuClose" aria-label="关闭菜单">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav__links" aria-label="移动端主导航">
+      <a href="#about" data-mobile-link><span>01</span>关于</a>
+      <a href="#work" data-mobile-link><span>02</span>代表项目</a>
+      <a href="#experience" data-mobile-link><span>03</span>经历</a>
+      <a href="#honors" data-mobile-link><span>04</span>荣誉</a>
+      <a href="#contact" data-mobile-link><span>05</span>联系</a>
+    </nav>
+    <div class="mobile-nav__foot">
+      <a class="mobile-nav__mail" href="mailto:jiaxu.lin@hotmail.com">jiaxu.lin@hotmail.com</a>
+      <a class="btn btn--primary" href="assets/docs/lin-jiaxu-resume-2026.pdf" download="林嘉煦-简历-2026.pdf" type="application/pdf" data-mobile-link>
+        下载简历 PDF
+        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"></use></svg>
+      </a>
+      <p>成都 · 中国 · morningtree.cn</p>
+    </div>
+  </dialog>
 
-    // 桌面锚点滚动补偿固定导航
-    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        var id = a.getAttribute('href').slice(1);
-        var el = document.getElementById(id);
-        if (!el) return;
-        e.preventDefault();
-        var y = el.getBoundingClientRect().top + window.scrollY - 44;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-        try { history.replaceState(null, '', '#' + id); } catch (err) { /* file:// 下忽略 */ }
-      });
-    });
-  })();
-</script>
+  <!-- Gallery lightbox -->
+  <dialog class="lightbox" id="lightboxDialog" aria-labelledby="lightboxCaption">
+    <div class="lightbox__inner">
+      <button class="lightbox__close" type="button" data-dialog-close="lightboxDialog" aria-label="关闭图片">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <button class="lightbox__arrow lightbox__arrow--prev" type="button" id="lightboxPrev" aria-label="上一张图片">
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+      </button>
+      <figure class="lightbox__figure">
+        <img id="lightboxImage" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width="1400" height="934">
+        <figcaption>
+          <span id="lightboxCaption"></span>
+          <small>Photos via Unsplash · 仅作氛围展示，非项目实景</small>
+        </figcaption>
+      </figure>
+      <button class="lightbox__arrow lightbox__arrow--next" type="button" id="lightboxNext" aria-label="下一张图片">
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+      </button>
+      <span class="lightbox__counter" id="lightboxCounter" aria-hidden="true">01 / 03</span>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <p style="position:fixed;left:0;right:0;bottom:0;z-index:300;background:#1d1d1f;color:#fff;padding:12px 20px;text-align:center;font-size:14px">项目详情与荣誉档案需要启用 JavaScript。简历可直接下载：<a href="assets/docs/lin-jiaxu-resume-2026.pdf" style="color:#fff;text-decoration:underline">林嘉煦 · 简历 PDF</a></p>
+  </noscript>
+
+  <script src="assets/data.js" defer></script>
+  <script src="assets/site.js" defer></script>
 </body>
 </html>

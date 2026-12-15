@@ -350,9 +350,12 @@
     if (!wasOpen) {
       activeProjectTrigger = options.trigger || $('.project-card[data-project="' + id + '"]') || null;
       projectReturnHash = (location.hash && location.hash.indexOf('#project-') !== 0) ? location.hash : '';
-      // Only in-page card clicks push a disposable history entry. Deep links and
-      // history forward/back opens must close without leaving the current page.
-      projectEntryIsPushed = options.history === 'push';
+      // Card clicks push a disposable history entry. Reopening such an entry via
+      // Forward is still card-origin; a deep link (even after arrow navigation)
+      // carries fromCard:false and must close in place.
+      projectEntryIsPushed = options.history === 'push'
+        ? true
+        : !!(history.state && history.state.fromCard);
     }
 
     renderProject(projectById[id], index);
@@ -364,9 +367,9 @@
     projectScroll.scrollTop = 0;
 
     if (options.history === 'push') {
-      safePushState({ project: id }, '#project-' + id);
+      safePushState({ project: id, fromCard: true }, '#project-' + id);
     } else if (options.history === 'replace') {
-      safeReplaceState({ project: id }, '#project-' + id);
+      safeReplaceState({ project: id, fromCard: projectEntryIsPushed }, '#project-' + id);
     }
   }
 
@@ -446,6 +449,7 @@
           var trigger = $('.project-card[data-project="' + match[1] + '"]');
           showProject(match[1], { trigger: trigger });
         } else if (activeProjectId !== match[1]) {
+          projectEntryIsPushed = !!(history.state && history.state.fromCard);
           showProject(match[1], { history: 'replace' });
         }
         return;

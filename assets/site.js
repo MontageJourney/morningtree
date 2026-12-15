@@ -223,7 +223,8 @@
   var activeProjectId = null;
   var activeProjectTrigger = null;
   var projectReturnHash = '';
-  var lastProjectButton = null;
+  var projectEntryIsPushed = false;
+  var pendingProjectFocus = null;
 
   function projectMarkup(project, index, total) {
     var n = pad2(index + 1);
@@ -300,15 +301,58 @@
     });
   }
 
+  function restoreProjectFocus(trigger) {
+    if (!trigger || !document.contains(trigger)) return;
+    var rect = trigger.getBoundingClientRect();
+    var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    if (rect.bottom <= 0 || rect.top >= viewportHeight) {
+      // Deep links (or a history jump to a section top) can leave the trigger
+      // card off-screen; bring it into view before restoring keyboard focus.
+      trigger.scrollIntoView({ block: 'center', behavior: 'auto' });
+    }
+    trigger.focus({ preventScroll: true });
+  }
+
+  function keepProjectTriggerVisible(trigger) {
+    if (!trigger || !document.contains(trigger)) return;
+    var active = document.activeElement;
+    // Never steal focus if the user has already moved on to another control.
+    if (active !== trigger && active !== document.body) return;
+    var rect = trigger.getBoundingClientRect();
+    var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    if (rect.bottom <= 0 || rect.top >= viewportHeight) {
+      trigger.scrollIntoView({ block: 'center', behavior: 'auto' });
+    }
+    if (active !== trigger) trigger.focus({ preventScroll: true });
+  }
+
+  function flushPendingProjectFocus() {
+    if (!pendingProjectFocus) return;
+    var trigger = pendingProjectFocus;
+    pendingProjectFocus = null;
+    // Let the browser finish its own fragment scroll/focus handling first.
+    window.setTimeout(function () { restoreProjectFocus(trigger); }, 40);
+    // A history.back() to #work may move the page after the first focus call;
+    // re-check once the fragment scroll has settled and keep the card visible.
+    window.setTimeout(function () { keepProjectTriggerVisible(trigger); }, 340);
+  }
+
+  window.addEventListener('popstate', flushPendingProjectFocus);
+  window.addEventListener('hashchange', flushPendingProjectFocus);
+
   function showProject(id, options) {
     options = options || {};
     if (!projectDialog || !projectById[id]) return;
+    pendingProjectFocus = null;
     var index = projects.indexOf(projectById[id]);
     var wasOpen = projectDialog.open;
 
     if (!wasOpen) {
       activeProjectTrigger = options.trigger || $('.project-card[data-project="' + id + '"]') || null;
       projectReturnHash = (location.hash && location.hash.indexOf('#project-') !== 0) ? location.hash : '';
+      // Only in-page card clicks push a disposable history entry. Deep links and
+      // history forward/back opens must close without leaving the current page.
+      projectEntryIsPushed = options.history === 'push';
     }
 
     renderProject(projectById[id], index);
@@ -358,33 +402,33 @@
     projectDialog.addEventListener('close', function () {
       var trigger = activeProjectTrigger;
       var hash = location.hash;
+      var needsHistoryBack = false;
 
       if (hash.indexOf('#project-') === 0) {
-        if (history.state && history.state.project) {
+        if (projectEntryIsPushed && history.state && history.state.project) {
           // The modal was opened from an in-page card: drop the pushed history
           // entry so Back behaves like a normal "leave this view" action.
+          needsHistoryBack = true;
+          pendingProjectFocus = trigger;
           history.back();
+          // Safety net in case the browser does not emit popstate/hashchange.
+          window.setTimeout(flushPendingProjectFocus, 160);
         } else {
-          // Deep link / initial load: clear the hash in place.
+          // Deep link / initial load: clear the hash in place and stay on this
+          // page, even after switching projects with the arrow keys.
           safeReplaceState(null, projectReturnHash || (location.pathname + location.search));
         }
       }
 
       projectReturnHash = '';
+      projectEntryIsPushed = false;
       activeProjectId = null;
       syncModalState();
 
-      if (trigger && document.contains(trigger)) {
-        var rect = trigger.getBoundingClientRect();
-        var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-        var isOffscreen = rect.bottom <= 0 || rect.top >= viewportHeight;
-        if (isOffscreen) {
-          // Mostly deep-linked modals: bring the project card into view rather
-          // than moving keyboard focus to an invisible element at the page top.
-          trigger.scrollIntoView({ block: 'center', behavior: 'auto' });
-        }
-        trigger.focus({ preventScroll: true });
-      }
+      // A history.back() to a section hash can make the browser move focus to
+      // <body> while restoring the fragment. In that case focus restoration is
+      // deferred to popstate/hashchange (see flushPendingProjectFocus).
+      if (!needsHistoryBack) restoreProjectFocus(trigger);
       activeProjectTrigger = null;
     });
 

@@ -641,8 +641,8 @@ svg {
 }
 
 .hero__title {
-  font-size: clamp(2.75rem, 5.5vw, 5.25rem);
-  line-height: 1.07;
+  font-size: clamp(2.6rem, 4.95vw, 4.4rem);
+  line-height: 1.08;
   font-weight: 600;
   letter-spacing: -0.045em;
   color: var(--ink);
@@ -3182,7 +3182,7 @@ dialog::backdrop {
   }
 
   .hero__title {
-    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
     letter-spacing: -0.04em;
   }
 
@@ -3301,6 +3301,12 @@ dialog::backdrop {
 
   .hero {
     padding-top: calc(var(--header-h) + 38px);
+  }
+
+  .hero__title {
+    font-size: clamp(1.9rem, 8.8vw, 3.3rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
   }
 
   .hero__grid {
@@ -3623,7 +3629,7 @@ dialog::backdrop {
   }
 
   .hero__title {
-    font-size: clamp(2.25rem, 10.6vw, 3.3rem);
+    font-size: clamp(1.9rem, 8.8vw, 3.3rem);
     line-height: 1.12;
     letter-spacing: -0.04em;
   }

@@ -4191,3 +4191,127 @@ dialog::backdrop {
     break-inside: avoid;
   }
 }
+
+/* Personal project block — one external link card at the end of #work */
+.personal-projects {
+  margin-top: clamp(40px, 6vw, 62px);
+  padding-top: clamp(28px, 4vw, 38px);
+  border-top: 1px solid var(--dark-line);
+}
+
+.personal-projects__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 28px;
+  margin-bottom: 22px;
+}
+
+.personal-projects__title {
+  margin: 10px 0 0;
+  color: var(--dark-text);
+  font-size: clamp(1.8rem, 3.2vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.personal-projects__lead {
+  max-width: 24em;
+  margin: 0 0 3px auto;
+  color: var(--dark-muted);
+  font-size: 13.5px;
+  line-height: 1.75;
+  text-align: right;
+}
+
+.project-card--personal {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: stretch;
+  min-height: 310px;
+}
+
+.project-card--personal .project-card__visual {
+  min-height: 310px;
+  aspect-ratio: auto;
+}
+
+.project-card--personal .project-card__body {
+  justify-content: center;
+  padding: 30px 32px;
+}
+
+.project-card--personal .project-card__meta {
+  margin-bottom: 12px;
+}
+
+.project-card--personal h3 {
+  font-size: clamp(2rem, 3vw, 2.7rem);
+  letter-spacing: -0.045em;
+}
+
+.project-card--personal .project-card__desc {
+  max-width: 27em;
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.project-card--personal .project-card__more {
+  margin-top: 0;
+  padding-top: 22px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 800px) {
+  .personal-projects__head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .personal-projects__lead {
+    margin: 0;
+    text-align: left;
+  }
+
+  .project-card--personal {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .project-card--personal .project-card__visual {
+    min-height: 0;
+    aspect-ratio: 16 / 9.2;
+  }
+
+  .project-card--personal .project-card__body {
+    padding: 21px 22px 23px;
+  }
+
+  .project-card--personal h3 {
+    font-size: clamp(1.55rem, 4.6vw, 2.05rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .project-card--personal {
+    border-radius: 22px;
+  }
+
+  .project-card--personal .project-card__visual {
+    aspect-ratio: 16 / 10;
+  }
+
+  .project-card--personal .project-card__body {
+    padding: 19px 20px 21px;
+  }
+
+  .project-card--personal h3 {
+    font-size: 1.55rem;
+  }
+}
